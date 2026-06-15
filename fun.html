@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✿ nabila's little corner ✿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Shadows+Into+Light&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ffb3c6;
+    --babypink: #ffe0ea;
+    --hotpink: #ff6b9d;
+    --cream: #fff8f0;
+    --strawred: #e8314a;
+    --leafgreen: #5aab5a;
+    --mintgreen: #b8f0d0;
+    --babyblue: #c8e6ff;
+    --gingham-pink: #ffccd5;
+    --gingham-blue: #cce5ff;
+    --white: #ffffff;
+    --ink: #3a2030;
+    --softink: #7a5060;
+    --pixel: #ff6b9d;
+    --windowbg: rgba(255,255,255,0.85);
+    --windowborder: #ffb3c6;
+    --titlebarpink: linear-gradient(90deg, #ff6b9d, #ffb3c6, #c8e6ff);
+    --titlebarbue: linear-gradient(90deg, #a0c4ff, #c8e6ff, #ffb3c6);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  /* GINGHAM BACKGROUND */
+  body {
+    min-height: 100vh;
+    background-color: #fff0f5;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(255,179,198,0.25) 30px, rgba(255,179,198,0.25) 31px),
+      repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(200,230,255,0.25) 30px, rgba(200,230,255,0.25) 31px);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* SPARKLE CURSOR TRAIL */
+  .sparkle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 14px;
+    animation: sparkle-fade 0.8s ease forwards;
+  }
+  @keyframes sparkle-fade {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-20px) scale(0); }
+  }
+
+  /* MARQUEE BANNER */
+  .marquee-wrap {
+    background: linear-gradient(90deg, var(--hotpink), #a78bfa, var(--hotpink));
+    padding: 0.4rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--strawred);
+  }
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 45s linear infinite;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.55rem;a
+    color: white;
+    letter-spacing: 0.05em;
+  }
+  @keyframes marquee {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+
+  /* MAIN LAYOUT */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 4rem;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.2rem;
+    align-items: start;
+  }
+
+  /* WINDOWS XP STYLE WINDOW */
+  .win {
+    background: var(--windowbg);
+    border: 1.5px solid var(--windowborder);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    box-shadow: 3px 3px 0 rgba(255,107,157,0.15);
+  }
+
+  .win-title {
+    background: var(--titlebarpink);
+    padding: 0.35rem 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.5rem;
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  .win-title.blue {
+    background: var(--titlebarbue);
+  }
+
+  .win-btns {
+    display: flex;
+    gap: 4px;
+  }
+
+  .win-btn {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .win-btn.r { background: #ff5f57; }
+  .win-btn.y { background: #febc2e; }
+  .win-btn.g { background: #28c840; }
+
+  .win-body { padding: 0.9rem; }
+
+  /* HERO HEADER */
+  .hero-header {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 1.5rem 0 0.5rem;
+    position: relative;
+  }
+
+  .site-title {
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 3rem;
+    color: var(--strawred);
+    text-shadow: 2px 2px 0 var(--pink), 4px 4px 0 rgba(255,107,157,0.2);
+    line-height: 1.1;
+  }
+
+  .site-subtitle {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.5rem;
+    color: var(--softink);
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+
+  .pixel-divider {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    margin: 0.6rem 0;
+    font-size: 1rem;
+  }
+
+  /* NAV BACK */
+  .back-btn {
+    display: inline-block;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.45rem;
+    color: var(--hotpink);
+    text-decoration: none;
+    border: 1.5px solid var(--hotpink);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+    background: white;
+    transition: all 0.15s;
+    letter-spacing: 0.05em;
+  }
+  .back-btn:hover { background: var(--hotpink); color: white; }
+
+  /* STECKBRIEF */
+  .steckbrief-inner {
+    font-size: 0.82rem;
+    line-height: 1;
+  }
+
+  .sb-row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--gingham-pink);
+    align-items: flex-start;
+  }
+
+  .sb-key {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.42rem;
+    color: var(--hotpink);
+    min-width: 70px;
+    padding-top: 0.15rem;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+
+  .sb-val {
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* PROFILE PIC AREA */
+  .profile-pic-area {
+    text-align: center;
+    padding: 0.5rem 0;
+  }
+
+  .profile-frame {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--hotpink);
+    background: linear-gradient(135deg, var(--babypink), var(--babyblue));
+    margin: 0 auto 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .pixel-name {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.55rem;
+    color: var(--strawred);
+    letter-spacing: 0.08em;
+  }
+
+  .blinkies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 0.6rem;
+  }
+
+  .blinky {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.35rem;
+    padding: 3px 5px;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+    animation: blink-alt 1.2s step-end infinite;
+  }
+
+  .blinky:nth-child(2) { animation-delay: 0.3s; }
+  .blinky:nth-child(3) { animation-delay: 0.6s; }
+  .blinky:nth-child(4) { animation-delay: 0.9s; }
+
+  @keyframes blink-alt {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .blinky.b1 { background: var(--strawred); color: white; }
+  .blinky.b2 { background: #7c3aed; color: white; }
+  .blinky.b3 { background: var(--leafgreen); color: white; }
+  .blinky.b4 { background: #2563eb; color: white; }
+
+  /* MUSIC WIDGET */
+  .music-list { list-style: none; }
+
+  .music-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--gingham-pink);
+  }
+
+  .music-num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.5rem;
+    color: var(--hotpink);
+    min-width: 16px;
+  }
+
+  .music-disc {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .music-disc.playing { animation-play-state: running; }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .music-info { flex: 1; }
+
+  .music-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .music-artist {
+    font-size: 0.68rem;
+    color: var(--softink);
+  }
+
+  .play-btn {
+    font-size: 0.8rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--hotpink);
+    padding: 2px 4px;
+    transition: transform 0.1s;
+  }
+  .play-btn:hover { transform: scale(1.2); }
+
+  /* CLOCK */
+  .clock-display {
+    text-align: center;
+    padding: 0.4rem 0;
+  }
+
+  .clock-time {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.3rem;
+    color: var(--strawred);
+    letter-spacing: 0.05em;
+    text-shadow: 2px 2px 0 var(--pink);
+  }
+
+  .clock-date {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.4rem;
+    color: var(--softink);
+    margin-top: 0.3rem;
+    letter-spacing: 0.08em;
+  }
+
+  .clock-city {
+    font-size: 0.75rem;
+    color: var(--hotpink);
+    margin-top: 0.2rem;
+    font-weight: 600;
+  }
+
+  /* PRAYER TIMES */
+  .prayer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+
+  .prayer-item {
+    background: linear-gradient(135deg, var(--babypink), white);
+    border: 1px solid var(--pink);
+    border-radius: 8px;
+    padding: 0.4rem 0.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .prayer-item.next {
+    background: linear-gradient(135deg, var(--hotpink), #ff8fab);
+    border-color: var(--strawred);
+  }
+
+  .prayer-item.next .prayer-name,
+  .prayer-item.next .prayer-time {
+    color: white;
+  }
+
+  .prayer-name {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.38rem;
+    color: var(--hotpink);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+  }
+
+  .prayer-time {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .next-badge {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.3rem;
+    background: white;
+    color: var(--strawred);
+    padding: 1px 4px;
+    border-radius: 2px;
+    position: absolute;
+    top: -6px;
+    right: 4px;
+  }
+
+  /* QUOTE */
+  .quote-box {
+    background: linear-gradient(135deg, var(--babyblue), var(--mintgreen));
+    border-radius: 10px;
+    padding: 0.8rem;
+    text-align: center;
+    border: 1px solid var(--windowborder);
+  }
+
+  .quote-mark {
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 3rem;
+    color: white;
+    line-height: 0.5;
+    display: block;
+    opacity: 0.7;
+  }
+
+  .quote-text {
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 1rem;
+    color: var(--ink);
+    line-height: 1.5;
+    margin: 0.3rem 0;
+  }
+
+  .quote-author {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.38rem;
+    color: var(--softink);
+    letter-spacing: 0.05em;
+  }
+
+  .quote-refresh {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.4rem;
+    background: white;
+    border: 1px solid var(--hotpink);
+    color: var(--hotpink);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.15s;
+  }
+  .quote-refresh:hover { background: var(--hotpink); color: white; }
+
+  /* CAMERA */
+  .camera-item {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--gingham-pink);
+  }
+
+  .camera-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .camera-name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+
+  .camera-desc {
+    font-size: 0.72rem;
+    color: var(--softink);
+  }
+
+  .camera-img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--pink);
+    margin-top: 0.5rem;
+    object-fit: cover;
+    max-height: 120px;
+  }
+
+  /* SUDOKU */
+  .sudoku-wrap { text-align: center; }
+
+  .sudoku-grid {
+    display: inline-grid;
+    grid-template-columns: repeat(9, 1fr);
+    border: 2px solid var(--strawred);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .sudoku-cell {
+    width: 100%;
+    aspect-ratio: 1;
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.45rem;
+    border: 0.5px solid var(--pink);
+    background: white;
+    color: var(--ink);
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.1s;
+    outline: none;
+    -moz-appearance: textfield;
+  }
+
+  .sudoku-cell::-webkit-outer-spin-button,
+  .sudoku-cell::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+  .sudoku-cell.given {
+    background: var(--babypink);
+    color: var(--strawred);
+    pointer-events: none;
+  }
+
+  .sudoku-cell.selected { background: var(--babyblue); }
+  .sudoku-cell.error { background: #ffe0e0; color: var(--strawred); }
+  .sudoku-cell.correct { background: var(--mintgreen); }
+
+  .sudoku-cell:nth-child(3n):not(:nth-child(9n)) { border-right: 2px solid var(--hotpink); }
+  .sudoku-row-3 .sudoku-cell,
+  .sudoku-row-6 .sudoku-cell { border-bottom: 2px solid var(--hotpink); }
+
+  .sudoku-btns {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .sudoku-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.38rem;
+    padding: 0.3rem 0.5rem;
+    border: 1.5px solid var(--hotpink);
+    background: white;
+    color: var(--hotpink);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.04em;
+  }
+  .sudoku-btn:hover { background: var(--hotpink); color: white; }
+
+  .sudoku-status {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.4rem;
+    color: var(--softink);
+    margin-top: 0.4rem;
+    min-height: 1rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* RIGHT COLUMN */
+  .right-col {}
+
+  /* ABOUT TEXT */
+  .about-p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--softink);
+  }
+
+  .about-p span {
+    font-weight: 700;
+    color: var(--strawred);
+  }
+
+  /* GUESTBOOK STYLE VISITOR */
+  .visitor-note {
+    background: linear-gradient(135deg, #fff0f5, #f0f8ff);
+    border: 1px dashed var(--hotpink);
+    border-radius: 8px;
+    padding: 0.6rem;
+    font-family: 'Shadows Into Light', cursive;
+    font-size: 0.95rem;
+    color: var(--softink);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  /* UNDER CONSTRUCTION BLINKY */
+  .under-construction {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.4rem;
+    color: var(--strawred);
+    padding: 0.4rem;
+    letter-spacing: 0.05em;
+    animation: blink-alt 1s step-end infinite;
+  }
+
+  /* DECORATIVE STRAWBERRIES */
+  .deco-row {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 1.2rem;
+    letter-spacing: 0.3rem;
+    padding: 0.2rem 0;
+    opacity: 0.6;
+  }
+
+  /* FOOTER */
+  .site-footer {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 1rem;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.38rem;
+    color: var(--softink);
+    letter-spacing: 0.06em;
+    border-top: 2px dashed var(--pink);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--babypink); }
+  ::-webkit-scrollbar-thumb { background: var(--hotpink); border-radius: 4px; }
+
+  @media (max-width: 680px) {
+    .page { grid-template-columns: 1fr; }
+    .hero-header { padding: 1rem 0 0.3rem; }
+    .site-title { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee-wrap">
+  <span class="marquee-track">✿ welcome to nabila's little corner ✿ &nbsp;&nbsp;&nbsp; 🍓 strawberry shortcake forever 🍓 &nbsp;&nbsp;&nbsp; ✨ ETH zurich mechanical engineering ✨ &nbsp;&nbsp;&nbsp; 🐄 cows are the best animal 🐄 &nbsp;&nbsp;&nbsp; ★ universe 4 two - sunni colón ★ &nbsp;&nbsp;&nbsp; 🎮 rayman 3 hoodlum havoc 🎮 &nbsp;&nbsp;&nbsp; ✿ welcome to nabila's little corner ✿ &nbsp;&nbsp;&nbsp; 💕 good days - sza 💕 &nbsp;&nbsp;&nbsp;</span>
+</div>
+
+<div class="page">
+
+  <!-- HERO HEADER -->
+  <div class="hero-header">
+    <a href="index.html" class="back-btn">← back to portfolio</a>
+    <div class="site-title">✿ nabila's little corner ✿</div>
+    <div class="site-subtitle">* established 2026 * made with love & strawberries *</div>
+    <div class="pixel-divider">🍓 🌿 🍓 🌿 🍓 🌿 🍓 🌿 🍓</div>
+  </div>
+
+  <div class="deco-row">· · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · · ·</div>
+
+  <!-- LEFT COLUMN -->
+  <div class="left-col">
+
+    <!-- PROFILE WINDOW -->
+    <div class="win">
+      <div class="win-title">
+        <span>✿ about.exe</span>
+        <div class="win-btns"><span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span></div>
+      </div>
+      <div class="win-body">
+        <div class="profile-pic-area">
+          <div class="profile-frame">🍓</div>
+          <div class="pixel-name">nabila frei</div>
+          <div style="font-size:0.7rem; color:var(--softink); margin-top:0.2rem;">zurich, switzerland 🇨🇭</div>
+          <div class="blinkies">
+            <span class="blinky b1">🍓 berry girl</span>
+            <span class="blinky b2">✨ eth student</span>
+            <span class="blinky b3">🐄 cow friend</span>
+            <span class="blinky b4">🍪 spontaneous cookie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLOCK WINDOW -->
+    <div class="win">
+      <div class="win-title blue">
+        <span>🕐 my time.exe</span>
+        <div class="win-btns"><span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span></div>
+      </div>
+      <div class="win-body">
+        <div class="clock-display">
+          <div class="clock-time" id="clock-time">--:--:--</div>
+          <div class="clock-date" id="clock-date">loading...</div>
+          <div class="clock-city">📍 zurich, switzerland</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRAYER TIMES WINDOW -->
+    <div class="win">
+      <div class="win-title">
+        <span>🌙 prayer times.exe</span>
+        <div class="win-btns"><span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span></div>
+      </div>
+      <div class="win-body">
+        <div style="font-family:'Press Start 2P',monospace; font-size:0.38rem; color:var(--softink); margin-bottom:0.6rem; letter-spacing:0.05em;">📍 zurich — loading today's times...</div>
+        <div class="prayer-grid" id="prayer-grid">
+          <div class="prayer-item"><div class="prayer-name">fajr</div><div class="prayer-time" id="p-fajr">--:--</div></div>
+          <div class="prayer-item"><div class="prayer-name">dhuhr</div><div class="prayer-time" id="p-dhuhr">--:--</div></div>
+          <div class="prayer-item"><div class="prayer-name">asr</div><div class="prayer-time" id="p-asr">--:--</div></div>
+          <div class="prayer-item"><div class="prayer-name">maghrib</div><div class="prayer-time" id="p-maghrib">--:--</div></div>
+          <div class="prayer-item" style="grid-column:1/-1"><div class="prayer-name">isha</div><div class="prayer-time" id="p-isha">--:--</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUSIC WINDOW -->
+    <div class="win">
+      <div class="win-title">
+        <span>🎵 now playing.exe</span>
+        <div class="win-btns"><span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span></div>
+      </div>
+      <div class="win-body">
+        <ul class="music-list">
+          <li class="music-item">
+            <span class="music-num">01</span>
+            <div class="music-disc" id="disc-0">🍓</div>
+            <div class="music-info">
+              <div class="music-title">UNIVERSE 4 TWO</div>
+              <div class="music-artist">Sunni Colón</div>
+            </div>
+            <button class="play-btn" onclick="togglePlay(0)">▶</button>
+          </li>
+          <li class="music-item">
+            <span class="music-num">02</span>
+            <div class="music-disc" id="disc-1">🎵</div>
+            <div class="music-info">
+              <div class="music-title">Narein</div>
+              <div class="music-artist">TUL8TE</div>
+            </div>
+            <button class="play-btn" onclick="togglePlay(1)">▶</button>
+          </li>
+          <li class="music-item">
+            <span class="music-num">03</span>
+            <div class="music-disc" id="disc-2">✨</div>
+            <div class="music-info">
+              <div class="music-title">Good Days</div>
+              <div class="music-artist">SZA</div>
+            </div>
+            <button class="play-btn" onclick="togglePlay(2)">▶</button>
+          </li>
+        </ul>
+        <div style="font-family:'Press Start 2P',monospace; font-size:0.35rem; color:var(--softink); margin-top:0.5rem; text-align:center; letter-spacing:0.04em;">♪ updated manually with love ♪</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT COLUMN -->
+  <div class="right-col">
+
+    <!-- STECKBRIEF WINDOW -->
+    <div class="win">
+      <div class="win-title">
+        <span>📋 steckbrief / friendship book.exe</span>
+        <div class="win-btns"><span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span></div>
+      </div>
+      <div class="win-body">
+        <div class="visitor-note" style="margin-bottom:0.7rem;">
+          hi!! you found my friendship book ♡ fill yours out and pass it back~
+        </div>
+        <div class="steckbrief-inner">
+          <div class="sb-row"><span class="sb-key">name</span><span class="sb-val">nabila frei 🍓</span></div>
+          <div class="sb-row"><span class="sb-key">age</span><span class="sb-val">23 ✨</span></div>
+          <div class="sb-row"><span class="sb-key">major</span><span class="sb-val">mechanical engineering @ ETH Zürich ⚙️</span></div>
+          <div class="sb-row"><span class="sb-key">fav food</span><span class="sb-val">döner 🥙 (always & forever)</span></div>
+          <div class="sb-row"><span class="sb-key">fav colour</span><span class="sb-val">baby pink gingham + soft blue 💙🩷</span></div>
+          <div class="sb-row"><span class="sb-key">fav season</span><span class="sb-val">summer ☀️</span></div>
+          <div class="sb-row"><span class="sb-key">fav animal</span><span class="sb-val">cows 🐄 (no contest)</span></div>
+          <div class="sb-row"><span class="sb-key">fav movie</span><span class="sb-val">the princess and the frog 🐸✨</span></div>
+          <div class="sb-row"><span class="sb-key">fav game</span><span class="sb-val">rayman 3: hoodlum havoc 🎮</span></div>
+          <div class="sb-row"><span class="sb-key">hobbies</span><span class="sb-val">photography 📷, engineering, community organizing, cosy gaming</span></div>
+          <div class="sb-row"><span class="sb-key">currently</span><span class="sb-val">finishing BSc thesis on solar EVs in Morocco ☀️🇲🇦</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUOTE OF THE DAY -->
+    <div class="win">
+      <div class="win-title blue">
+        <span>💬 quote of the day.exe</span>
+        <div class="win-btns"><span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span></div>
+      </div>
+      <div class="win-body">
+        <div class="quote-box">
+          <span class="quote-mark">"</span>
+          <div class="quote-text" id="quote-text">loading a little something for you...</div>
+          <div class="quote-author" id="quote-author">— ✿ —</div>
+          <button class="quote-refresh" onclick="loadQuote()">✿ new quote</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMERA WINDOW -->
+    <div class="win">
+      <div class="win-title">
+        <span>📷 my cameras.exe</span>
+        <div class="win-btns"><span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span></div>
+      </div>
+      <div class="win-body">
+        <div class="camera-item">
+          <div class="camera-icon">📷</div>
+          <div>
+            <div class="camera-name">Sony RX100 MK IV</div>
+            <div class="camera-desc">my main squeeze. 1" sensor, shoots 4K, fits in my pocket ✨</div>
+          </div>
+        </div>
+        <div class="camera-item" style="border:none;">
+          <div class="camera-icon">📸</div>
+          <div>
+            <div class="camera-name">Canon PowerShot S120</div>
+            <div class="camera-desc">tiny & trusty. perfect early 2000s point-and-shoot energy 🍓</div>
+          </div>
+        </div>
+        <div style="font-family:'Press Start 2P',monospace; font-size:0.38rem; color:var(--softink); text-align:center; margin-top:0.5rem; letter-spacing:0.04em; border-top: 1px dashed var(--pink); padding-top:0.5rem;">
+          📁 add your camera photos here!<br><br>
+          <span style="font-family:'Quicksand',sans-serif; font-size:0.7rem;">replace this text by adding img tags pointing to your photos 🍓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUDOKU WINDOW -->
+    <div class="win">
+      <div class="win-title">
+        <span>🔢 strawberry sudoku.exe</span>
+        <div class="win-btns"><span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span></div>
+      </div>
+      <div class="win-body">
+        <div class="sudoku-wrap">
+          <div class="sudoku-grid" id="sudoku-grid"></div>
+          <div class="sudoku-btns">
+            <button class="sudoku-btn" onclick="checkSudoku()">✓ check</button>
+            <button class="sudoku-btn" onclick="newSudoku()">✿ new puzzle</button>
+            <button class="sudoku-btn" onclick="solveSudoku()">💡 reveal</button>
+          </div>
+          <div class="sudoku-status" id="sudoku-status"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNDER CONSTRUCTION -->
+    <div class="win">
+      <div class="win-title blue">
+        <span>🚧 coming soon.exe</span>
+        <div class="win-btns"><span class="win-btn r"></span><span class="win-btn y"></span><span class="win-btn g"></span></div>
+      </div>
+      <div class="win-body">
+        <div class="under-construction">🚧 &nbsp; under construction &nbsp; 🚧</div>
+        <div style="font-family:'Shadows Into Light',cursive; font-size:0.9rem; color:var(--softink); text-align:center; padding:0.3rem 0;">
+          camera gallery & sketches coming soon! 🍓📷✏️
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="deco-row">🍓 · 🌿 · 🍓 · 🌿 · 🍓 · 🌿 · 🍓 · 🌿 · 🍓 · 🌿 · 🍓 · 🌿 · 🍓</div>
+
+  <div class="site-footer">
+    ✿ made with love by nabila frei · zurich 2026 · best viewed with your heart open ✿
+    <br><br>
+    <a href="index.html" style="color:var(--hotpink); text-decoration:none;">← back to portfolio</a>
+  </div>
+
+</div>
+
+<script>
+// SPARKLE TRAIL
+document.addEventListener('mousemove', (e) => {
+  if (Math.random() > 0.85) {
+    const sparkles = ['✿','🍓','✨','♡','★','·','°'];
+    const s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.style.color = ['#ff6b9d','#ffb3c6','#a78bfa','#5aab5a','#ff5757'][Math.floor(Math.random()*5)];
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+});
+
+// CLOCK
+function updateClock() {
+  const now = new Date();
+  const zurich = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Zurich' }));
+  const h = String(zurich.getHours()).padStart(2, '0');
+  const m = String(zurich.getMinutes()).padStart(2, '0');
+  const s = String(zurich.getSeconds()).padStart(2, '0');
+  document.getElementById('clock-time').textContent = h + ':' + m + ':' + s;
+  const days = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+  const months = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  document.getElementById('clock-date').textContent =
+    days[zurich.getDay()] + ' · ' + zurich.getDate() + ' ' + months[zurich.getMonth()] + ' ' + zurich.getFullYear();
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// PRAYER TIMES via aladhan.com
+async function loadPrayerTimes() {
+  try {
+    const today = new Date();
+    const d = today.getDate();
+    const mo = today.getMonth() + 1;
+    const y = today.getFullYear();
+    const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${d}-${mo}-${y}?city=Zurich&country=Switzerland&method=3`);
+    const data = await res.json();
+    if (data.code === 200) {
+      const t = data.data.timings;
+      document.getElementById('p-fajr').textContent = t.Fajr;
+      document.getElementById('p-dhuhr').textContent = t.Dhuhr;
+      document.getElementById('p-asr').textContent = t.Asr;
+      document.getElementById('p-maghrib').textContent = t.Maghrib;
+      document.getElementById('p-isha').textContent = t.Isha;
+
+      // highlight next prayer
+      const prayerNames = ['fajr','dhuhr','asr','maghrib','isha'];
+      const prayerTimes = [t.Fajr, t.Dhuhr, t.Asr, t.Maghrib, t.Isha];
+      const now = new Date();
+      const zurichNow = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Zurich' }));
+      const nowMins = zurichNow.getHours() * 60 + zurichNow.getMinutes();
+      let nextIdx = -1;
+      for (let i = 0; i < prayerTimes.length; i++) {
+        const [ph, pm] = prayerTimes[i].split(':').map(Number);
+        if (ph * 60 + pm > nowMins) { nextIdx = i; break; }
+      }
+      if (nextIdx >= 0) {
+        const ids = ['p-fajr','p-dhuhr','p-asr','p-maghrib','p-isha'];
+        const cell = document.getElementById(ids[nextIdx]).parentElement;
+        cell.classList.add('next');
+        cell.innerHTML += '<span class="next-badge">next ✿</span>';
+      }
+    }
+  } catch(e) {
+    document.querySelector('#prayer-grid').innerHTML += '<div style="font-size:0.7rem;color:var(--softink);text-align:center;padding:0.3rem;grid-column:1/-1">could not load — check connection 🍓</div>';
+  }
+}
+loadPrayerTimes();
+
+// QUOTE OF THE DAY
+const fallbackQuotes = [
+  { text: "She remembered who she was and the game changed.", author: "Lalah Delia" },
+  { text: "You are allowed to be both a masterpiece and a work in progress.", author: "Sophia Bush" },
+  { text: "Do small things with great love.", author: "Mother Teresa" },
+  { text: "The most beautiful thing you can wear is confidence.", author: "Blake Lively" },
+  { text: "She is clothed in strength and dignity, and she laughs without fear of the future.", author: "Proverbs 31:25" },
+  { text: "Bloom where you are planted.", author: "unknown ✿" },
+  { text: "Be a strawberry in a world full of apples.", author: "nabila's heart 🍓" },
+  { text: "Engineering is the art of directing the great sources of power in nature for the use of mankind.", author: "Thomas Tredgold" },
+];
+
+async function loadQuote() {
+  document.getElementById('quote-text').textContent = 'loading...';
+  try {
+    const res = await fetch('https://api.quotable.io/random?maxLength=120');
+    const data = await res.json();
+    document.getElementById('quote-text').textContent = data.content;
+    document.getElementById('quote-author').textContent = '— ' + data.author;
+  } catch(e) {
+    const q = fallbackQuotes[Math.floor(Math.random() * fallbackQuotes.length)];
+    document.getElementById('quote-text').textContent = q.text;
+    document.getElementById('quote-author').textContent = '— ' + q.author;
+  }
+}
+loadQuote();
+
+// MUSIC DISC TOGGLE
+let playing = [false, false, false];
+function togglePlay(idx) {
+  playing[idx] = !playing[idx];
+  const disc = document.getElementById('disc-' + idx);
+  const btn = disc.parentElement.querySelector('.play-btn');
+  if (playing[idx]) {
+    disc.classList.add('playing');
+    btn.textContent = '⏸';
+  } else {
+    disc.classList.remove('playing');
+    btn.textContent = '▶';
+  }
+}
+
+// SUDOKU
+const puzzles = [
+  {
+    given: [
+      5,3,0, 0,7,0, 0,0,0,
+      6,0,0, 1,9,5, 0,0,0,
+      0,9,8, 0,0,0, 0,6,0,
+      8,0,0, 0,6,0, 0,0,3,
+      4,0,0, 8,0,3, 0,0,1,
+      7,0,0, 0,2,0, 0,0,6,
+      0,6,0, 0,0,0, 2,8,0,
+      0,0,0, 4,1,9, 0,0,5,
+      0,0,0, 0,8,0, 0,7,9
+    ],
+    solution: [
+      5,3,4, 6,7,8, 9,1,2,
+      6,7,2, 1,9,5, 3,4,8,
+      1,9,8, 3,4,2, 5,6,7,
+      8,5,9, 7,6,1, 4,2,3,
+      4,2,6, 8,5,3, 7,9,1,
+      7,1,3, 9,2,4, 8,5,6,
+      9,6,1, 5,3,7, 2,8,4,
+      2,8,7, 4,1,9, 6,3,5,
+      3,4,5, 2,8,6, 1,7,9
+    ]
+  }
+];
+
+let currentPuzzle = 0;
+let userGrid = [];
+
+function buildSudoku() {
+  const grid = document.getElementById('sudoku-grid');
+  grid.innerHTML = '';
+  const p = puzzles[currentPuzzle];
+  userGrid = [...p.given];
+  for (let i = 0; i < 81; i++) {
+    const cell = document.createElement('input');
+    cell.type = 'number';
+    cell.min = 1; cell.max = 9;
+    cell.className = 'sudoku-cell';
+    if (p.given[i] !== 0) {
+      cell.value = p.given[i];
+      cell.classList.add('given');
+    } else {
+      cell.value = '';
+      cell.addEventListener('input', (e) => {
+        let v = parseInt(e.target.value);
+        if (isNaN(v) || v < 1 || v > 9) { e.target.value = ''; userGrid[i] = 0; }
+        else { e.target.value = v; userGrid[i] = v; }
+        cell.classList.remove('error','correct','selected');
+      });
+      cell.addEventListener('focus', () => cell.classList.add('selected'));
+      cell.addEventListener('blur', () => cell.classList.remove('selected'));
+    }
+    grid.appendChild(cell);
+  }
+  document.getElementById('sudoku-status').textContent = '';
+}
+
+function checkSudoku() {
+  const cells = document.querySelectorAll('.sudoku-cell');
+  const sol = puzzles[currentPuzzle].solution;
+  let correct = 0, filled = 0;
+  cells.forEach((cell, i) => {
+    if (puzzles[currentPuzzle].given[i] !== 0) return;
+    const v = parseInt(cell.value);
+    if (!v) return;
+    filled++;
+    if (v === sol[i]) { cell.classList.add('correct'); cell.classList.remove('error'); correct++; }
+    else { cell.classList.add('error'); cell.classList.remove('correct'); }
+  });
+  const empty = userGrid.filter((v,i) => puzzles[currentPuzzle].given[i]===0 && v===0).length;
+  if (empty === 0 && correct === filled) {
+    document.getElementById('sudoku-status').textContent = '✿ perfect! you solved it! 🍓';
+  } else {
+    document.getElementById('sudoku-status').textContent = correct + ' correct · keep going! ✨';
+  }
+}
+
+function newSudoku() { buildSudoku(); }
+
+function solveSudoku() {
+  const cells = document.querySelectorAll('.sudoku-cell');
+  const sol = puzzles[currentPuzzle].solution;
+  cells.forEach((cell, i) => {
+    if (puzzles[currentPuzzle].given[i] === 0) {
+      cell.value = sol[i];
+      cell.classList.add('correct');
+      cell.classList.remove('error');
+    }
+  });
+  document.getElementById('sudoku-status').textContent = '💡 revealed! study the pattern 🍓';
+}
+
+buildSudoku();
+</script>
+</body>
+</html>
